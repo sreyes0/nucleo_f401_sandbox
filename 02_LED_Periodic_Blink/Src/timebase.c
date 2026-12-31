@@ -35,19 +35,6 @@ static void set_system_clock_source(
 }
 
 
-/** 
- * HSE Crystal - External crystal/ceramic resonator
- *
- * RCC-> CR = RCC_CR_HSEON_Msk;
- * HSERDY flag in RCC_CR indicates if high-speed external
- * oscillator is stable or not.
- *
- * Clock is not released until bit is set by hardware.
- *
- * Interrupt can be generated if enabled in RCC_CIR
- * RCC->CIR = RCC_CIR_HSERDYF_Msk
- * RCC->CIR |= RCC_CIR_HSERDYC_Msk  // Clear the HSERDYF bit
- */
 static void set_hse_system_clock_source(void) {
     // HSE is 8Mhz
     SysTick->LOAD = 8000 - 1;  // 1ms
