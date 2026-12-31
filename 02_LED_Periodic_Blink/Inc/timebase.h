@@ -21,6 +21,8 @@ uint32_t get_current_time_ms();
 
 void timer_start(timer_t *timer, const uint32_t length);
 
+void set_system_clock_source();
+
 bool timer_expired(const timer_t *timer);
 
 
