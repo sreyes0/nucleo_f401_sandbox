@@ -12,32 +12,62 @@ void SysTick_Handler(void) {
 }
 
 
-void set_system_clock_source() {
-    RCC->CR |= RCC_CR_HSEON;
+void set_system_clock_source(
+    const uint32_t source, 
+    const uint32_t ready_flag, 
+    const uint32_t sw_flag, 
+    const uint32_t selected_flag) {
 
-    while (!(RCC->CR & RCC_CR_HSERDY)) {
-        // Wait for HSE to stabilize
+    RCC->CR |= source;
+
+    while (!(RCC->CR & ready_flag)) {
+        // Wait for clock to stabilize
     }
 
     // Clear bits of current clock source
     RCC->CFGR &= ~RCC_CFGR_SW;
-    // Set to HSE
-    RCC->CFGR |= RCC_CFGR_SW_HSE;
+    // Set to selected clock
+    RCC->CFGR |= sw_flag;
 
-    while ((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_HSE) {
+    while ((RCC->CFGR & RCC_CFGR_SWS) != selected_flag) {
         // Wait for confirmation that HSE has been set
     }
 }
 
 
+void set_hse_system_clock_source() {
+    set_system_clock_source(
+        RCC_CR_HSEON, 
+        RCC_CR_HSERDY, 
+        RCC_CFGR_SW_HSE,
+        RCC_CFGR_SWS_HSE
+    );
+}
+
+
+void set_hsi_system_clock_source() {
+    set_system_clock_source(
+        RCC_CR_HSION, 
+        RCC_CR_HSIRDY, 
+        RCC_CFGR_SW_HSI,
+        RCC_CFGR_SWS_HSI
+    );
+}
+
+
 void timebase_init() {
-    set_system_clock_source(); 
+    bool set_hse = false;
 
-    // HSI is 16MHz
-    // SysTick->LOAD = 16000 - 1;  // 1ms
+    if (set_hse) {
+        // HSE is 8Mhz
+        SysTick->LOAD = 8000 - 1;  // 1ms
+        set_hse_system_clock_source(); 
+    } else {
+        // HSI is 16MHz
+        SysTick->LOAD = 16000 - 1;  // 1ms
+        set_hsi_system_clock_source(); 
+    }
 
-    // HSE is 8Mhz
-    SysTick->LOAD = 8000 - 1;  // 1ms
     SysTick->VAL = 0;
     SysTick->CTRL = SysTick_CTRL_ENABLE_Msk
                   | SysTick_CTRL_TICKINT_Msk
