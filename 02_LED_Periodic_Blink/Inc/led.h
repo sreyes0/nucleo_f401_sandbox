@@ -10,8 +10,6 @@
 
 #include <stdint.h>
 
-extern volatile uint32_t tick;
-
 typedef enum {
 	LED_ON,
 	LED_OFF
