@@ -48,7 +48,7 @@ void EXTI15_10_IRQHandler(void) {
 }
 
 
-void button_init() {
+void button_init(void) {
 	// Enable SYSCFG Clock
 	RCC->APB2ENR |= RCC_APB2ENR_SYSCFGEN;
 
@@ -79,7 +79,7 @@ void button_init() {
 }
 
 
-ButtonEvent button_get_event() {
+ButtonEvent button_get_event(void) {
 	if (e_press) {
 		e_press = 0;
 		return BUTTON_PRESS;

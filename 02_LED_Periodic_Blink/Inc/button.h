@@ -17,9 +17,9 @@ typedef enum {
 	BUTTON_RELEASE
 } ButtonEvent;
 
-void button_init();
+void button_init(void);
 
-ButtonEvent button_get_event();
+ButtonEvent button_get_event(void);
 
 
 #endif /* BUTTON_H_ */
