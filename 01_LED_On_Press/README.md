@@ -43,7 +43,7 @@ root
 The `Drivers` directory contains the generic CMSIS Core layer as well as the
 device (STM32F401) specific code. 
 
-The CMISIS core is the standardized abstraction layer from ARM for the 
+The CMSIS core is the standardized abstraction layer from ARM for the 
 Cortex-M processor family. 
 
 `core_cm4.h`
@@ -84,7 +84,7 @@ The vector table is what is loaded at the beginning of flash memory (normally
 0x08000000).
 
 On reset the Cortex-M4 loads the first entry of that memory (`_estack`) into
-the Main Stock Pointer register. `_estack` is defined in the linker script and
+the Main Stack Pointer register. `_estack` is defined in the linker script and
 maps to
 ```
 _estack = ORIGIN(RAM) + LENGTH(RAM) # End of RAM, beginning of stack
@@ -99,14 +99,14 @@ executing code. `Reset_Handler` is defined in assembly in the startup script.
 The vector table contains also the positions of other core functions such as 
 default interrupt handlers or the `SysTick_Handler`. Per default the vector
 table points them to the `Default_Handler` (defined in the same file) unless 
-they are overriden in the application.
+they are overridden in the application.
 
 This way when an interrupt occurs the NVIC looks in the vector table finds the
 corresponding handle and jumps to the C function.
 
 ### STM32F401RETX_FLASH.ld
-The linker consumes this file to glue all the binary files needed to run software on
-the device.
+The linker consumes this file to glue all the binary files needed to run 
+software on the device.
 
 Describes where to positions the different sections. For example
 * `.isr_vector` : the vector table
@@ -117,9 +117,9 @@ all in flash. Or
 in RAM. At start-up values in flash are copied to RAM.
 
 ### NVIC (Nested Vectored Interrupt Controller)
-The `NVIC` registers sets bits to mark that an interrupt must be registered. Hardware-
-assisted after each instruction the processor checks if an interrupt with high enough
-priority was called.
+The `NVIC` registers sets bits to mark that an interrupt must be registered. 
+Hardware-assisted after each instruction the processor checks if an interrupt 
+with high enough priority was called.
 
 The `NVIC` then looks in the vector table and jumps to the C definition of the 
 function.
