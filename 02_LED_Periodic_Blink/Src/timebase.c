@@ -12,7 +12,7 @@ void SysTick_Handler(void) {
 }
 
 
-void set_system_clock_source(
+static void set_system_clock_source(
     const uint32_t source, 
     const uint32_t ready_flag, 
     const uint32_t sw_flag, 
@@ -48,7 +48,10 @@ void set_system_clock_source(
  * RCC->CIR = RCC_CIR_HSERDYF_Msk
  * RCC->CIR |= RCC_CIR_HSERDYC_Msk  // Clear the HSERDYF bit
  */
-void set_hse_system_clock_source() {
+static void set_hse_system_clock_source(void) {
+    // HSE is 8Mhz
+    SysTick->LOAD = 8000 - 1;  // 1ms
+
     set_system_clock_source(
         RCC_CR_HSEON, 
         RCC_CR_HSERDY, 
@@ -58,7 +61,10 @@ void set_hse_system_clock_source() {
 }
 
 
-void set_hsi_system_clock_source() {
+static void set_hsi_system_clock_source(void) {
+    // HSI is 16MHz
+    SysTick->LOAD = 16000 - 1;  // 1ms
+
     set_system_clock_source(
         RCC_CR_HSION, 
         RCC_CR_HSIRDY, 
@@ -70,12 +76,8 @@ void set_hsi_system_clock_source() {
 
 void timebase_init(const sys_clock_t sys_clock) {
     if (sys_clock == SYS_CLOCK_HSE) {
-        // HSE is 8Mhz
-        SysTick->LOAD = 8000 - 1;  // 1ms
         set_hse_system_clock_source(); 
     } else {  // default to HSI
-        // HSI is 16MHz
-        SysTick->LOAD = 16000 - 1;  // 1ms
         set_hsi_system_clock_source(); 
     }
 
