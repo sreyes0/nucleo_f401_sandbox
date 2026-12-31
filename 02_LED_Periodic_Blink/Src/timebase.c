@@ -35,6 +35,19 @@ void set_system_clock_source(
 }
 
 
+/** 
+ * HSE Crystal - External crystal/ceramic resonator
+ *
+ * RCC-> CR = RCC_CR_HSEON_Msk;
+ * HSERDY flag in RCC_CR indicates if high-speed external
+ * oscillator is stable or not.
+ *
+ * Clock is not released until bit is set by hardware.
+ *
+ * Interrupt can be generated if enabled in RCC_CIR
+ * RCC->CIR = RCC_CIR_HSERDYF_Msk
+ * RCC->CIR |= RCC_CIR_HSERDYC_Msk  // Clear the HSERDYF bit
+ */
 void set_hse_system_clock_source() {
     set_system_clock_source(
         RCC_CR_HSEON, 
@@ -73,32 +86,18 @@ void timebase_init(const sys_clock_t sys_clock) {
 }
 
 
-/** 
- * HSE Crystal - External crystal/ceramic resonator
- *
- * RCC-> CR = RCC_CR_HSEON_Msk;
- * HSERDY flag in RCC_CR indicates if high-speed external
- * oscillator is stable or not.
- *
- * Clock is not released until bit is set by hardware.
- *
- * Interrupt can be generated if enabled in RCC_CIR
- * RCC->CIR = RCC_CIR_HSERDYF_Msk
- * RCC->CIR |= RCC_CIR_HSERDYC_Msk  // Clear the HSERDYF bit
- */
-
-
 uint32_t get_current_time_ms() {
     return tick;
 }
+
 
 void timer_start(timer_t *timer, const uint32_t length) {
     timer->start = get_current_time_ms();
     timer->length = length;
 }
 
+
 bool timer_expired(const timer_t *timer) {
     const uint32_t now = get_current_time_ms();
-
     return ((now - timer->start) >= timer->length);
 }
