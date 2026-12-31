@@ -7,7 +7,9 @@
 #ifndef TIMEBASE_H_
 #define TIMEBASE_H_
 
+#include <stdbool.h>
 #include <stdint.h>
+
 
 typedef struct {
     uint32_t start;

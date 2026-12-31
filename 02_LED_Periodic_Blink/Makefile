@@ -28,6 +28,7 @@ ASM = Startup/startup_stm32f401retx.s
 
 # Compiler flags
 CFLAGS = \
+    -std=gnu17 \
     -mcpu=$(MCU) \
     -mthumb \
     -O0 \
