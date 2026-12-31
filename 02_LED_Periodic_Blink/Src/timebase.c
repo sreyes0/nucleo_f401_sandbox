@@ -4,7 +4,7 @@
 
 // Atomic if 32-bit for the Cortex M4 atomic,
 // for 64-bit additional precautions necessary
-volatile uint32_t tick = 0;
+static volatile uint32_t tick = 0;
 
 
 void SysTick_Handler(void) {
