@@ -11,7 +11,7 @@
 #include "stm32f401xe.h"
 
 
-void led_init() {
+void led_init(void) {
 	// Enable GPIOA for PA5 (LED) as output
 	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
 	GPIOA->MODER &= ~(3 << (2 * 5));    // output

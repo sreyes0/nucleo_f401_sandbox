@@ -17,8 +17,7 @@ typedef enum {
 	LED_OFF
 } LedState;
 
-void led_init();
+void led_init(void);
 void led_set_state(LedState state);
-void led_toggle();
 
 #endif /* LED_H_ */
