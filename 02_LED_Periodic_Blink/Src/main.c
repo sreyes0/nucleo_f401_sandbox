@@ -29,7 +29,7 @@ volatile uint8_t led_activated = 0;
 
 int main(void) {
 	// Initialize drivers
-    timebase_init();
+    timebase_init(SYS_CLOCK_HSI);
 	led_init();
     button_init();
 

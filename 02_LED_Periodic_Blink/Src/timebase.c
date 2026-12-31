@@ -55,14 +55,12 @@ void set_hsi_system_clock_source() {
 }
 
 
-void timebase_init() {
-    bool set_hse = false;
-
-    if (set_hse) {
+void timebase_init(const sys_clock_t sys_clock) {
+    if (sys_clock == SYS_CLOCK_HSE) {
         // HSE is 8Mhz
         SysTick->LOAD = 8000 - 1;  // 1ms
         set_hse_system_clock_source(); 
-    } else {
+    } else {  // default to HSI
         // HSI is 16MHz
         SysTick->LOAD = 16000 - 1;  // 1ms
         set_hsi_system_clock_source(); 
@@ -101,5 +99,6 @@ void timer_start(timer_t *timer, const uint32_t length) {
 
 bool timer_expired(const timer_t *timer) {
     const uint32_t now = get_current_time_ms();
+
     return ((now - timer->start) >= timer->length);
 }

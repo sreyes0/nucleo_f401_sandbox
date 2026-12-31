@@ -14,8 +14,13 @@ typedef struct {
     uint32_t length;
 } timer_t;
 
+typedef enum {
+    SYS_CLOCK_NONE,
+    SYS_CLOCK_HSI,
+    SYS_CLOCK_HSE
+} sys_clock_t;
 
-void timebase_init();
+void timebase_init(const sys_clock_t sys_clock);
 
 uint32_t get_current_time_ms();
 
